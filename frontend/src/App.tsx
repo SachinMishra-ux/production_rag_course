@@ -99,7 +99,7 @@ export default function App() {
       {/* Floating Sticky "Talk to Sachin on WhatsApp (₹9)" Button */}
       <button
         onClick={() => setIsWhatsAppModalOpen(true)}
-        className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:shadow-2xl border border-emerald-400/40 transition-all hover:-translate-y-0.5"
+        className="fixed bottom-24 sm:bottom-20 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:shadow-2xl border border-emerald-400/40 transition-all hover:-translate-y-0.5"
         aria-label="Talk to Sachin on WhatsApp"
       >
         <span className="relative flex h-3 w-3">
