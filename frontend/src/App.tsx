@@ -10,10 +10,13 @@ import { Pricing } from './components/Pricing';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { PaymentModal } from './components/PaymentModal';
+import { WhatsAppPriorityModal } from './components/WhatsAppPriorityModal';
+import { MessageCircle } from 'lucide-react';
 import { fetchCohortStats, CohortStats } from './api';
 
 export default function App() {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
   const [stats, setStats] = useState<CohortStats>({
     registeredCount: 0,
     seatsRemaining: 35,
@@ -45,6 +48,7 @@ export default function App() {
         {/* Hero Section */}
         <Hero
           onOpenPayment={() => setIsPaymentModalOpen(true)}
+          onOpenWhatsApp={() => setIsWhatsAppModalOpen(true)}
           onScrollToVideo={handleScrollToVideo}
         />
 
@@ -85,6 +89,29 @@ export default function App() {
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
       />
+
+      {/* ₹9 Priority WhatsApp Modal */}
+      <WhatsAppPriorityModal
+        isOpen={isWhatsAppModalOpen}
+        onClose={() => setIsWhatsAppModalOpen(false)}
+      />
+
+      {/* Floating Sticky "Talk to Sachin on WhatsApp (₹9)" Button */}
+      <button
+        onClick={() => setIsWhatsAppModalOpen(true)}
+        className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:shadow-2xl border border-emerald-400/40 transition-all hover:-translate-y-0.5"
+        aria-label="Talk to Sachin on WhatsApp"
+      >
+        <span className="relative flex h-3 w-3">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-80"></span>
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+        </span>
+        <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
+        <div className="text-left leading-tight">
+          <div className="text-xs font-extrabold tracking-tight">Talk to Sachin on WhatsApp</div>
+          <div className="text-[10px] text-emerald-100 font-medium">₹9 Priority 1:1 Guidance</div>
+        </div>
+      </button>
     </div>
   );
 }

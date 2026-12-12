@@ -1,12 +1,13 @@
 import React from 'react';
-import { Play, CheckCircle2, FileText, Database, Cpu, TrendingUp, ArrowRight, ShieldCheck, Layers, Sparkles, Linkedin, Youtube, Calendar } from 'lucide-react';
+import { Play, CheckCircle2, FileText, Database, Cpu, TrendingUp, ArrowRight, ShieldCheck, Layers, Sparkles, Linkedin, Youtube, Calendar, MessageCircle } from 'lucide-react';
 
 interface HeroProps {
   onOpenPayment: () => void;
+  onOpenWhatsApp: () => void;
   onScrollToVideo: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onScrollToVideo }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onOpenWhatsApp, onScrollToVideo }) => {
   return (
     <section className="relative pt-12 pb-20 bg-gradient-to-b from-white via-slate-50 to-slate-100/60 border-b border-slate-200/70">
       
@@ -61,6 +62,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onScrollToVideo }) =>
             </button>
 
             <button
+              onClick={onOpenWhatsApp}
+              className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4 fill-white/20" />
+              <span>Talk to Sachin on WhatsApp (₹9)</span>
+            </button>
+
+            <button
               onClick={() => {
                 const el = document.getElementById('sales-video');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -69,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onScrollToVideo }) =>
               className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2.5"
             >
               <Play className="w-4 h-4 text-red-600 fill-red-600" />
-              <span>Watch Course Overview Video</span>
+              <span>Watch Overview Video</span>
             </button>
           </div>
 
