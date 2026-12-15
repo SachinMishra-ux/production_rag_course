@@ -66,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onOpenWhatsApp, onScr
               className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Talk to Sachin on WhatsApp (₹9)</span>
+              <span>Talk to Sachin on WhatsApp (Free)</span>
             </button>
 
             <button

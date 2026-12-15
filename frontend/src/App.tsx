@@ -96,7 +96,7 @@ export default function App() {
         onClose={() => setIsWhatsAppModalOpen(false)}
       />
 
-      {/* Floating Sticky "Talk to Sachin on WhatsApp (₹9)" Button */}
+      {/* Floating Sticky "Talk to Sachin on WhatsApp" Button */}
       <button
         onClick={() => setIsWhatsAppModalOpen(true)}
         className="fixed bottom-24 sm:bottom-20 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:shadow-2xl border border-emerald-400/40 transition-all hover:-translate-y-0.5"
@@ -109,7 +109,7 @@ export default function App() {
         <MessageCircle className="w-5 h-5 fill-white/20 shrink-0" />
         <div className="text-left leading-tight">
           <div className="text-xs font-extrabold tracking-tight">Talk to Sachin on WhatsApp</div>
-          <div className="text-[10px] text-emerald-100 font-medium">₹9 Priority 1:1 Guidance</div>
+          <div className="text-[10px] text-emerald-100 font-medium">Free 1:1 Career Guidance</div>
         </div>
       </button>
     </div>
