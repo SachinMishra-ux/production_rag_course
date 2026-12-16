@@ -3,11 +3,11 @@ import { Play, CheckCircle2, FileText, Database, Cpu, TrendingUp, ArrowRight, Sh
 
 interface HeroProps {
   onOpenPayment: () => void;
-  onOpenWhatsApp: () => void;
+  whatsappUrl: string;
   onScrollToVideo: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onOpenWhatsApp, onScrollToVideo }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenPayment, whatsappUrl, onScrollToVideo }) => {
   return (
     <section className="relative pt-12 pb-20 bg-gradient-to-b from-white via-slate-50 to-slate-100/60 border-b border-slate-200/70">
       
@@ -61,13 +61,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPayment, onOpenWhatsApp, onScr
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
-            <button
-              onClick={onOpenWhatsApp}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                if (typeof (window as any).fbq === 'function') {
+                  (window as any).fbq('track', 'Lead', {
+                    content_name: 'Hero Direct WhatsApp Chat',
+                  });
+                }
+              }}
               className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
               <span>Talk to Sachin on WhatsApp (Free)</span>
-            </button>
+            </a>
 
             <button
               onClick={() => {

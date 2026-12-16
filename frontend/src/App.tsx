@@ -10,13 +10,17 @@ import { Pricing } from './components/Pricing';
 import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { PaymentModal } from './components/PaymentModal';
-import { WhatsAppPriorityModal } from './components/WhatsAppPriorityModal';
 import { MessageCircle } from 'lucide-react';
 import { fetchCohortStats, CohortStats } from './api';
 
+const WHATSAPP_DIRECT_URL =
+  'https://wa.me/918928450584?text=' +
+  encodeURIComponent(
+    "Hi Sachin! I saw your Production RAG Live Cohort page. I'd like to know more about the syllabus, 1-on-1 mock interviews, and if this fits my experience."
+  );
+
 export default function App() {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
   const [stats, setStats] = useState<CohortStats>({
     registeredCount: 0,
     seatsRemaining: 35,
@@ -48,7 +52,7 @@ export default function App() {
         {/* Hero Section */}
         <Hero
           onOpenPayment={() => setIsPaymentModalOpen(true)}
-          onOpenWhatsApp={() => setIsWhatsAppModalOpen(true)}
+          whatsappUrl={WHATSAPP_DIRECT_URL}
           onScrollToVideo={handleScrollToVideo}
         />
 
@@ -90,15 +94,18 @@ export default function App() {
         onClose={() => setIsPaymentModalOpen(false)}
       />
 
-      {/* ₹9 Priority WhatsApp Modal */}
-      <WhatsAppPriorityModal
-        isOpen={isWhatsAppModalOpen}
-        onClose={() => setIsWhatsAppModalOpen(false)}
-      />
-
-      {/* Floating Sticky "Talk to Sachin on WhatsApp" Button */}
-      <button
-        onClick={() => setIsWhatsAppModalOpen(true)}
+      {/* Floating Sticky 1-Tap Direct "Talk to Sachin on WhatsApp" Link */}
+      <a
+        href={WHATSAPP_DIRECT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          if (typeof (window as any).fbq === 'function') {
+            (window as any).fbq('track', 'Lead', {
+              content_name: 'Direct WhatsApp Chat with Sachin',
+            });
+          }
+        }}
         className="fixed bottom-24 sm:bottom-20 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:shadow-2xl border border-emerald-400/40 transition-all hover:-translate-y-0.5"
         aria-label="Talk to Sachin on WhatsApp"
       >
@@ -111,7 +118,7 @@ export default function App() {
           <div className="text-xs font-extrabold tracking-tight">Talk to Sachin on WhatsApp</div>
           <div className="text-[10px] text-emerald-100 font-medium">Free 1:1 Career Guidance</div>
         </div>
-      </button>
+      </a>
     </div>
   );
 }
